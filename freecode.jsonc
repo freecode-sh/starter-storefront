@@ -3,7 +3,7 @@
     "slug": "storefront",
     "title": "Storefront",
     "kind": "Online shop with a cart",
-    "description": "Choose for a shop or product catalog: product grid, search and category filter, product detail, cart drawer saved in the browser. No payments.",
+    "description": "Choose for an online shop or product catalog: hero, product grid with search and filters, sale and sold-out badges, product detail, cart drawer. No payments.",
     "tags": ["Store", "E-commerce", "Websites"]
   },
   "workspace": { "runtime": "worker" }

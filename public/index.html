@@ -7,67 +7,146 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#shop">Skip to products</a>
+  <p class="notice" id="notice" hidden></p>
+
   <header class="bar">
-    <a class="brand" href="#" id="brand"></a>
-    <button class="cart-btn" id="open-cart" type="button" aria-label="Open cart">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg>
-      <span class="badge" id="count">0</span>
-    </button>
+    <div class="wrap bar-row">
+      <a class="brand" href="#top"><span class="brand-mark" id="brand-mark" aria-hidden="true"></span><span id="brand"></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#shop">Shop</a>
+        <a href="#story">Our story</a>
+        <a href="#help">Help</a>
+      </nav>
+      <button class="cart-btn" id="open-cart" type="button" aria-label="Open cart">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2zM9 8V7a3 3 0 0 1 6 0v1"/></svg>
+        <span>Cart</span>
+        <span class="count" id="count">0</span>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1 id="shop-name"></h1>
-      <p id="tagline"></p>
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-eyebrow"></p>
+        <h1 id="hero-title"></h1>
+        <p class="lede" id="hero-text"></p>
+        <div class="actions">
+          <a class="btn primary" href="#shop" id="hero-cta">Shop now</a>
+          <a class="btn ghost" href="#story">Our story</a>
+        </div>
+      </div>
+      <div class="hero-art" id="featured"></div>
     </section>
 
-    <div class="tools">
-      <label class="search"><span class="sr">Search products</span><input id="search" type="search" placeholder="Search products"></label>
-      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
-    </div>
+    <ul class="perks wrap" id="perks"></ul>
 
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>Nothing matches that search.</p>
+    <section class="shop wrap" id="shop" aria-labelledby="shop-title">
+      <div class="shop-head">
+        <div>
+          <h2 id="shop-title">Shop the collection</h2>
+          <p class="muted" id="result-count" role="status"></p>
+        </div>
+        <label class="search">
+          <span class="sr">Search products</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="search" type="search" placeholder="Search products" autocomplete="off">
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-art" id="empty-art"></div>
+        <h3 id="empty-title">Nothing matches</h3>
+        <p class="muted">Try a shorter search or another category.</p>
+        <button class="btn ghost" id="reset" type="button">Clear search and filters</button>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="wrap story-row">
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2 id="story-title"></h2>
+          <p class="lede" id="story-text"></p>
+        </div>
+        <dl class="stats" id="stats"></dl>
+      </div>
+    </section>
   </main>
 
-  <footer class="foot"><small>Sample shop. Payments are not connected.</small></footer>
+  <footer class="foot" id="help">
+    <div class="wrap foot-row">
+      <div class="foot-brand">
+        <p class="brand"><span class="brand-mark" id="foot-mark" aria-hidden="true"></span><span id="foot-name"></span></p>
+        <p class="muted" id="foot-tagline"></p>
+      </div>
+      <div class="foot-cols" id="foot-cols"></div>
+    </div>
+    <p class="wrap legal"><span id="legal"></span> Sample shop. Payments are not connected.</p>
+  </footer>
 
-  <dialog id="product" aria-labelledby="p-name">
-    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
-    <div class="art big" id="p-art"></div>
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button class="link" id="toast-cart" type="button">View cart</button>
+  </div>
+
+  <dialog id="product" class="modal product" aria-labelledby="p-name">
+    <form method="dialog"><button class="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+    <div class="art" id="p-art"></div>
     <div class="detail">
+      <p class="eyebrow" id="p-category"></p>
       <h2 id="p-name"></h2>
-      <p class="price" id="p-price"></p>
-      <p id="p-desc"></p>
-      <label id="p-opt-wrap">
-        <span id="p-opt-label"></span>
-        <select id="p-opt"></select>
-      </label>
-      <button class="primary" id="p-add" type="button">Add to cart</button>
+      <div id="p-price"></div>
+      <p class="muted" id="p-desc"></p>
+      <ul class="ticks" id="p-details"></ul>
+      <fieldset class="opts" id="p-opts"></fieldset>
+      <div class="buy">
+        <div id="p-qty"></div>
+        <button class="btn primary" id="p-add" type="button">Add to cart</button>
+      </div>
     </div>
   </dialog>
 
   <dialog id="cart" class="drawer" aria-labelledby="cart-title">
     <div class="drawer-head">
       <h2 id="cart-title">Your cart</h2>
-      <form method="dialog"><button class="close" aria-label="Close cart">&times;</button></form>
+      <form method="dialog"><button class="close" aria-label="Close cart"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
     </div>
-    <ul class="lines" id="lines"></ul>
-    <p class="empty" id="cart-empty">Your cart is empty.</p>
+    <div class="drawer-body">
+      <div class="ship" id="ship" hidden>
+        <p id="ship-text"></p>
+        <div class="meter"><span id="ship-bar"></span></div>
+      </div>
+      <ul class="lines" id="lines"></ul>
+      <div class="empty" id="cart-empty">
+        <div class="empty-art" id="cart-empty-art"></div>
+        <h3>Your cart is empty</h3>
+        <p class="muted">Add something you like and it will wait here.</p>
+        <form method="dialog"><button class="btn ghost">Keep browsing</button></form>
+      </div>
+    </div>
     <div class="drawer-foot" id="cart-foot">
       <p class="total"><span>Subtotal</span><strong id="subtotal"></strong></p>
-      <button class="primary" id="checkout" type="button">Checkout</button>
+      <p class="muted small">Delivery is worked out at checkout.</p>
+      <button class="btn primary wide" id="checkout" type="button">Checkout</button>
     </div>
   </dialog>
 
-  <dialog id="checkout-dialog" aria-labelledby="co-title">
-    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <dialog id="checkout-dialog" class="modal" aria-labelledby="co-title">
+    <form method="dialog"><button class="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
     <div class="detail">
+      <p class="eyebrow">Checkout</p>
       <h2 id="co-title">Order summary</h2>
       <ul class="lines" id="co-lines"></ul>
-      <p class="total"><span>Total</span><strong id="co-total"></strong></p>
-      <p class="note" role="note">Payment is not connected. This is a demo, so no order has been placed and no money is taken.</p>
-      <form method="dialog"><button class="primary">Back to shop</button></form>
+      <dl class="sums">
+        <div><dt>Subtotal</dt><dd id="co-subtotal"></dd></div>
+        <div id="co-delivery-row"><dt>Delivery</dt><dd id="co-delivery"></dd></div>
+        <div class="grand"><dt>Total</dt><dd id="co-total"></dd></div>
+      </dl>
+      <p class="note" role="note"><strong>Payment is not connected.</strong> This is a demo, so no order has been placed and no money is taken.</p>
+      <form method="dialog"><button class="btn primary wide">Back to shop</button></form>
     </div>
   </dialog>
 

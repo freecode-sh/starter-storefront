@@ -1,10 +1,12 @@
 <!doctype html>
+<!-- LEAVE ALONE. Every word and product on this page is filled in from content.js. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Leafy Corner</title>
+  <title>Shop</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <a class="skip" href="#shop">Skip to products</a>
@@ -14,13 +16,13 @@
     <div class="wrap bar-row">
       <a class="brand" href="#top"><span class="brand-mark" id="brand-mark" aria-hidden="true"></span><span id="brand"></span></a>
       <nav class="nav" aria-label="Main">
-        <a href="#shop">Shop</a>
-        <a href="#story">Our story</a>
-        <a href="#help">Help</a>
+        <a href="#shop" data-w="shop"></a>
+        <a href="#story" data-w="story" data-story></a>
+        <a href="#help" data-w="help"></a>
       </nav>
-      <button class="cart-btn" id="open-cart" type="button" aria-label="Open cart">
+      <button class="cart-btn" id="open-cart" type="button">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2zM9 8V7a3 3 0 0 1 6 0v1"/></svg>
-        <span>Cart</span>
+        <span data-w="cart"></span>
         <span class="count" id="count">0</span>
       </button>
     </div>
@@ -33,41 +35,44 @@
         <h1 id="hero-title"></h1>
         <p class="lede" id="hero-text"></p>
         <div class="actions">
-          <a class="btn primary" href="#shop" id="hero-cta">Shop now</a>
-          <a class="btn ghost" href="#story">Our story</a>
+          <a class="btn primary" href="#shop" id="hero-cta"></a>
+          <a class="btn ghost" href="#story" data-w="story" data-story></a>
         </div>
       </div>
       <div class="hero-art" id="featured"></div>
     </section>
 
-    <ul class="perks wrap" id="perks"></ul>
+    <ol class="perks wrap" id="perks"></ol>
 
     <section class="shop wrap" id="shop" aria-labelledby="shop-title">
       <div class="shop-head">
         <div>
-          <h2 id="shop-title">Shop the collection</h2>
+          <h2 id="shop-title" data-w="shopTitle"></h2>
           <p class="muted" id="result-count" role="status"></p>
         </div>
         <label class="search">
-          <span class="sr">Search products</span>
+          <span class="sr" data-w="search"></span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <input id="search" type="search" placeholder="Search products" autocomplete="off">
+          <input id="search" type="search" autocomplete="off">
         </label>
       </div>
-      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="filter">
+        <p class="eyebrow" id="filter-label"></p>
+        <div class="chips" id="chips" role="group"></div>
+      </div>
       <div class="grid" id="grid"></div>
       <div class="empty" id="empty" hidden>
         <div class="empty-art" id="empty-art"></div>
-        <h3 id="empty-title">Nothing matches</h3>
-        <p class="muted">Try a shorter search or another category.</p>
-        <button class="btn ghost" id="reset" type="button">Clear search and filters</button>
+        <h3 id="empty-title"></h3>
+        <p class="muted" data-w="noMatchText"></p>
+        <button class="btn ghost" id="reset" type="button" data-w="reset"></button>
       </div>
     </section>
 
     <section class="story" id="story" aria-labelledby="story-title">
       <div class="wrap story-row">
         <div>
-          <p class="eyebrow">Our story</p>
+          <p class="eyebrow" data-w="story"></p>
           <h2 id="story-title"></h2>
           <p class="lede" id="story-text"></p>
         </div>
@@ -84,12 +89,12 @@
       </div>
       <div class="foot-cols" id="foot-cols"></div>
     </div>
-    <p class="wrap legal"><span id="legal"></span> Sample shop. Payments are not connected.</p>
+    <p class="wrap legal" id="legal"></p>
   </footer>
 
   <div class="toast" id="toast" role="status" hidden>
     <span id="toast-text"></span>
-    <button class="link" id="toast-cart" type="button">View cart</button>
+    <button class="link" id="toast-cart" type="button" data-w="viewCart"></button>
   </div>
 
   <dialog id="product" class="modal product" aria-labelledby="p-name">
@@ -101,18 +106,18 @@
       <div id="p-price"></div>
       <p class="muted" id="p-desc"></p>
       <ul class="ticks" id="p-details"></ul>
-      <fieldset class="opts" id="p-opts"></fieldset>
+      <div class="opt-sets" id="p-opts"></div>
       <div class="buy">
         <div id="p-qty"></div>
-        <button class="btn primary" id="p-add" type="button">Add to cart</button>
+        <button class="btn primary" id="p-add" type="button"></button>
       </div>
     </div>
   </dialog>
 
   <dialog id="cart" class="drawer" aria-labelledby="cart-title">
     <div class="drawer-head">
-      <h2 id="cart-title">Your cart</h2>
-      <form method="dialog"><button class="close" aria-label="Close cart"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+      <h2 id="cart-title" data-w="cartTitle"></h2>
+      <form method="dialog"><button class="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
     </div>
     <div class="drawer-body">
       <div class="ship" id="ship" hidden>
@@ -122,31 +127,32 @@
       <ul class="lines" id="lines"></ul>
       <div class="empty" id="cart-empty">
         <div class="empty-art" id="cart-empty-art"></div>
-        <h3>Your cart is empty</h3>
-        <p class="muted">Add something you like and it will wait here.</p>
-        <form method="dialog"><button class="btn ghost">Keep browsing</button></form>
+        <h3 data-w="emptyCart"></h3>
+        <p class="muted" data-w="emptyCartText"></p>
+        <form method="dialog"><button class="btn ghost" data-w="keepBrowsing"></button></form>
       </div>
     </div>
     <div class="drawer-foot" id="cart-foot">
-      <p class="total"><span>Subtotal</span><strong id="subtotal"></strong></p>
-      <p class="muted small">Delivery is worked out at checkout.</p>
-      <button class="btn primary wide" id="checkout" type="button">Checkout</button>
+      <p class="total"><span data-w="subtotal"></span><strong id="subtotal"></strong></p>
+      <p class="muted small" data-w="deliveryNote"></p>
+      <button class="btn primary wide" id="checkout" type="button" data-w="checkout"></button>
     </div>
   </dialog>
 
   <dialog id="checkout-dialog" class="modal" aria-labelledby="co-title">
     <form method="dialog"><button class="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
     <div class="detail">
-      <p class="eyebrow">Checkout</p>
-      <h2 id="co-title">Order summary</h2>
+      <p class="eyebrow" data-w="checkout"></p>
+      <h2 id="co-title" data-w="summary"></h2>
       <ul class="lines" id="co-lines"></ul>
       <dl class="sums">
-        <div><dt>Subtotal</dt><dd id="co-subtotal"></dd></div>
-        <div id="co-delivery-row"><dt>Delivery</dt><dd id="co-delivery"></dd></div>
-        <div class="grand"><dt>Total</dt><dd id="co-total"></dd></div>
+        <div><dt data-w="subtotal"></dt><dd id="co-subtotal"></dd></div>
+        <div id="co-delivery-row"><dt data-w="delivery"></dt><dd id="co-delivery"></dd></div>
+        <div class="grand"><dt data-w="total"></dt><dd id="co-total"></dd></div>
       </dl>
-      <p class="note" role="note"><strong>Payment is not connected.</strong> This is a demo, so no order has been placed and no money is taken.</p>
-      <form method="dialog"><button class="btn primary wide">Back to shop</button></form>
+      <p class="note" id="co-note" role="note"></p>
+      <a class="btn primary wide" id="co-send" data-w="sendOrder" hidden></a>
+      <form method="dialog"><button class="btn ghost wide" data-w="back"></button></form>
     </div>
   </dialog>
 

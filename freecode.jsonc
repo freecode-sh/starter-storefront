@@ -1,0 +1,10 @@
+{
+  "template": {
+    "slug": "storefront",
+    "title": "Storefront",
+    "kind": "Online shop with a cart",
+    "description": "Choose for a shop or product catalog: product grid, search and category filter, product detail, cart drawer saved in the browser. No payments.",
+    "tags": ["Store", "E-commerce", "Websites"]
+  },
+  "workspace": { "runtime": "worker" }
+}

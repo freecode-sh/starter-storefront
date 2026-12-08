@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leafy Corner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#" id="brand"></a>
+    <button class="cart-btn" id="open-cart" type="button" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></svg>
+      <span class="badge" id="count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="shop-name"></h1>
+      <p id="tagline"></p>
+    </section>
+
+    <div class="tools">
+      <label class="search"><span class="sr">Search products</span><input id="search" type="search" placeholder="Search products"></label>
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Nothing matches that search.</p>
+  </main>
+
+  <footer class="foot"><small>Sample shop. Payments are not connected.</small></footer>
+
+  <dialog id="product" aria-labelledby="p-name">
+    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <div class="art big" id="p-art"></div>
+    <div class="detail">
+      <h2 id="p-name"></h2>
+      <p class="price" id="p-price"></p>
+      <p id="p-desc"></p>
+      <label id="p-opt-wrap">
+        <span id="p-opt-label"></span>
+        <select id="p-opt"></select>
+      </label>
+      <button class="primary" id="p-add" type="button">Add to cart</button>
+    </div>
+  </dialog>
+
+  <dialog id="cart" class="drawer" aria-labelledby="cart-title">
+    <div class="drawer-head">
+      <h2 id="cart-title">Your cart</h2>
+      <form method="dialog"><button class="close" aria-label="Close cart">&times;</button></form>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <p class="empty" id="cart-empty">Your cart is empty.</p>
+    <div class="drawer-foot" id="cart-foot">
+      <p class="total"><span>Subtotal</span><strong id="subtotal"></strong></p>
+      <button class="primary" id="checkout" type="button">Checkout</button>
+    </div>
+  </dialog>
+
+  <dialog id="checkout-dialog" aria-labelledby="co-title">
+    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+    <div class="detail">
+      <h2 id="co-title">Order summary</h2>
+      <ul class="lines" id="co-lines"></ul>
+      <p class="total"><span>Total</span><strong id="co-total"></strong></p>
+      <p class="note" role="note">Payment is not connected. This is a demo, so no order has been placed and no money is taken.</p>
+      <form method="dialog"><button class="primary">Back to shop</button></form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

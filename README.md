@@ -1,17 +1,23 @@
 # Storefront
 
-An online shop that already works: hero, product grid with search and filter chips, product pop-up with sizes or other options, cart saved in the browser, checkout summary. No server, no build step, no image files needed.
+Static catalog with a browser cart. **public/content.js** needs three named exports. Exact matches on a fresh copy:
+- `export const shop = {` with `name: "Common Goods"`, `look: "market"`, `title: "Everyday things worth keeping."`, `featured: ["mug", "tote", "candle"]`
+- `export const categories = ["Kitchen", "Carry", "Desk", "Home"];`
+- `export const products = [` followed by items like `{ id: "tea", name: "Tea", category: "Kitchen", price: 8, description: "Loose leaf", art: "jar" }`.
 
-## Make it yours
+Keep IDs unique and stable for saved carts. Align featured IDs and category names. Set `shop.accent` to a CSS color or edit **public/theme.css** for `--font-display`, `--radius`, `--tile`. Leave app.js, cart.js, art.js, styles.css, HTML and manifests alone for catalog edits. Checkout shows a summary or drafts an email. No payments.
 
-1. **`public/content.js`** holds the whole shop: name, texts, look, filters, products, delivery, checkout. Replace this one file with the new shop. It is the only file most requests need.
-2. **`public/theme.css`** only if no ready look fits: change colours, fonts or corners in the block of the look you chose.
+- **Pictures:** put photos under public/images/ and use `image: "images/mug.webp"` on the product, or use built-in art. The existing `public/app.js` renders the shop and `public/cart.js` stores the cart in localStorage. No second entry like public/js/site.js is needed.
+- **Checkout:** edit `email: ""` and checkout.note in content.js for an email draft. Catalog, search, options and cart need no server. A shared order history or inventory needs persistent server data.
 
-Do not open anything else to change products, pictures, wording, colours or layout.
+Static ES modules. Freecode preview serves `public/index.html` with no install or build. On Linux serve public/ on $PORT. Stock freecode.jsonc selects Worker, wrangler.jsonc serves ./public. Use these exact matches first. Read individual files for missing context.
 
-## Leave alone
+## Only for a backend request
 
-`public/app.js`, `public/art.js`, `public/cart.js`, `public/styles.css`, `public/index.html`, `wrangler.jsonc`, `freecode.jsonc`, `LICENSE`. They contain nothing about any one shop. There is no text to edit in `index.html`.
+1. Keep public/ as assets. In a Worker project, replace `"assets": { "directory": "./public" }` in wrangler.jsonc with `"main": "src/index.js", "assets": { "directory": "./public", "run_worker_first": ["/api/*"] }`. Add `src/index.js` with a default export containing `async fetch(request, env)` for routes such as POST /api/orders.
+2. For shared data add top-level `"d1_databases": [{"binding":"DB"}]`. Initialize tables with CREATE TABLE IF NOT EXISTS in the Worker and bind values via env.DB.prepare(...).bind(...). Separate src/db.js only if queries grow. No D1 setup for a stateless API.
+3. In `public/app.js`, `function showCheckout() {` opens #checkout-dialog. Add an explicit confirmation button there in public/index.html. On confirmation send id, option and qty from cart.lines(). Validate them and calculate prices on the server. Report success only after the server accepts the order.
+4. Preview via Worker for API and D1. A static Linux preview only serves public/. Development data is separate from published data. Payments require a provider and a server secret. Worker preview cannot call external providers.
 
 ## Looks (`look` in content.js)
 
@@ -25,9 +31,9 @@ Do not open anything else to change products, pictures, wording, colours or layo
 
 To change a look's colour, edit `--accent` (brand colour) and `--tint` (0 to 360, hue of the page background) in its block in `theme.css`. Dark mode is automatic.
 
-## Everything `shop` accepts
+## Shop fields
 
-`name`, `tagline`, `look`, `currency` ("USD", "EUR", "GBP"...), `locale`, `notice` (top strip), `delivery: { flat, freeOver }`, `hero: { eyebrow, title, text, cta }`, `featured` (up to 3 product ids for the hero), `filterLabel`, `perks: [{ title, text }]`, `story: { title, text, stats: [{ value, label }] }`, `footer: [{ title, lines }]`, `footnote`, `checkout: { note, email }`, `words`. Delete any optional one and its part of the page disappears.
+`name`, `tagline`, `look`, `accent`, `currency` ("USD", "EUR", "GBP"...), `locale`, `notice` (top strip), `delivery: { flat, freeOver }`, `hero: { eyebrow, title, text, cta }`, `featured` (up to 3 product ids for the hero), `filterLabel`, `perks: [{ title, text }]`, `story: { title, text, stats: [{ value, label }] }`, `footer: [{ title, lines }]`, `footnote`, `checkout: { note, email }`, `words`. Delete any optional one and its part of the page disappears.
 
 ## Products
 
@@ -52,21 +58,8 @@ Required: `id`, `name`, `price`, `category`, `description`. Optional:
 
 ## Recipes
 
-- **A different shop**: replace `public/content.js`. Keep the three exports `shop`, `categories`, `products` and choose a `look`.
-- **Add a product**: add one line to `products`.
-- **Sizes, scents, colours**: `options` on the product. Two sets (size and colour) is a list: `options: [{ label: "Size", values: [...] }, { label: "Colour", values: [...] }]`.
-- **Sale**: add `compareAt` with the old price.
 - **Rename buttons and headings**: `words` in `shop`, for example `words: { cart: "Bag", add: "Add to bag", shopTitle: "All sneakers" }`. Keys: `shop` `story` `help` `cart` `cartTitle` `viewCart` `shopTitle` `search` `all` `featured` `from` `product` `products` `add` `added` `soldOut` `save` `noMatch` `noMatchText` `reset` `emptyCart` `emptyCartText` `keepBrowsing` `each` `remove` `subtotal` `delivery` `free` `total` `deliveryNote` `freeDelivery` `toFreeDelivery` `checkout` `summary` `sendOrder` `back`.
 - **Delivery fee**: `delivery: { flat: 5, freeOver: 50 }`. Delete it for no delivery line.
 - **Take orders by email**: `checkout: { email: "orders@example.com" }` adds a button that opens the shopper's email app with the order filled in. `checkout.note` is the message in the summary.
 - **New colours or fonts**: edit the chosen look's block in `public/theme.css`. Fonts must be ones already on people's devices; do not link web fonts.
 - **A new look**: copy a block in `theme.css`, rename it `[data-look="mine"]`, set `look: "mine"`. `--hero` is `split`, `poster` or `center`. `--tile` (picture backdrop) is `arch`, `shelf`, `flat` or `spot`.
-- **Real payments**: needs a server. In `showCheckout` in `public/app.js`, send `cart.lines()` to a Worker route (add `src/index.js` and `main` in `wrangler.jsonc`) that creates a checkout session with a payment provider, then redirect to its URL. Keep keys in the Worker and re-check prices there.
-
-## How it works
-
-`index.html` loads `app.js`, which reads `content.js` and draws the page. `cart.js` keeps the cart in the browser's `localStorage`. Nothing is fetched from another site.
-
-## Run locally
-
-`npx wrangler dev`

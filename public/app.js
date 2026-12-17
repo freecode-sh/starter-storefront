@@ -314,7 +314,7 @@ function showCheckout() {
   $("co-send").hidden = !email;
   if (email) $("co-send").href = `mailto:${email}?subject=${encodeURIComponent(`${shop.name}: ${words.summary}`)}&body=${encodeURIComponent(orderText(lines, subtotal, cost))}`;
   $("cart").close();
-  // To take real payments, send cart.lines() to your server here (see README).
+  // Opening the summary does not submit an order. See README for the confirmation flow.
   $("checkout-dialog").showModal();
 }
 
@@ -322,6 +322,7 @@ function showCheckout() {
 
 // The look comes from content.js. theme.css then says which hero layout and picture backdrop that look uses.
 if (shop.look) root.dataset.look = shop.look;
+if (shop.accent) root.style.setProperty("--accent", shop.accent);
 for (const name of ["hero", "tile"]) root.dataset[name] = getComputedStyle(root).getPropertyValue(`--${name}`).trim();
 
 // Close a dialog when its backdrop is clicked.
